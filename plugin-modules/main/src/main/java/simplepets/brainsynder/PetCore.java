@@ -24,7 +24,6 @@ import simplepets.brainsynder.api.ISpawnUtil;
 import simplepets.brainsynder.api.inventory.handler.GUIHandler;
 import simplepets.brainsynder.api.inventory.handler.ItemHandler;
 import simplepets.brainsynder.api.pet.PetConfigManager;
-import simplepets.brainsynder.api.pet.PetType;
 import simplepets.brainsynder.api.plugin.IPetsPlugin;
 import simplepets.brainsynder.api.plugin.SimplePets;
 import simplepets.brainsynder.api.plugin.config.ConfigOption;
@@ -484,33 +483,6 @@ public class PetCore extends JavaPlugin implements IPetsPlugin {
         return petUtilities;
     }
 
-    private Map<String, Integer> getActivePets() {
-        Map<String, Integer> users = new HashMap<>();
-
-        SimplePets.getUserManager().getAllUsers().forEach(user -> {
-            user.getPetEntities().forEach(entityPet -> {
-                PetType type = entityPet.getPetType();
-
-                String name = type.getName();
-                if (!users.containsKey(name)) {
-                    users.put(name, 1);
-                } else {
-                    users.put(name, users.get(name) + 1);
-                }
-            });
-        });
-
-        return users;
-    }
-
-    private Map<String, Integer> getSpawnedPetCounts() {
-        Map<String, Integer> users = new HashMap<>();
-        getSpawnUtil().getSpawnCount().forEach((petType, integer) -> {
-            users.put(petType.getName(), integer);
-        });
-        return users;
-    }
-
     public AddonManager getAddonManager() {
         return addonManager;
     }
@@ -521,42 +493,44 @@ public class PetCore extends JavaPlugin implements IPetsPlugin {
         metrics.addCustomChart(new SimplePie("server_type", () -> String.valueOf(PluginUtilities.getServerInformation().getServerType())));
         metrics.addCustomChart(new SimplePie("stupid_config_option_for_gui_command", () -> String.valueOf(ConfigOption.SIMPLER_GUI.get())));
         metrics.addCustomChart(new AdvancedPie("spawned_pet_counter", this::getSpawnedPetCounts));
-        metrics.addCustomChart(new AdvancedPie("active_pets", this::getActivePets));
-        metrics.addCustomChart(new DrilldownPie("loaded_addons", () -> {
-            Map<String, Map<String, Integer>> map = new HashMap<>();
+        metrics.addCustomChart(new AdvancedPie("active_pets", this::getActivePetCounts));
+        metrics.addCustomChart(new DrilldownPie("loaded_addons", this::getLoadedAddons));
+        metrics.addCustomChart(new DrilldownPie("download_type", () -> Map.of(Premium.getDownloadType().name(), Map.of("download_type", 1))));
+        metrics.addCustomChart(new AdvancedPie("addon_tracker", this::getAddonTypeCounts));
+    }
 
-            Map<String, Integer> entry = new HashMap<>();
-            entry.put("addon", 1);
-            addonManager.getLoadedAddons().forEach(addon -> {
-                if (addonManager.getRegisteredAddons().contains(addon.getNamespace().namespace()))
-                    map.put(addon.getNamespace().namespace(), entry);
-            });
-            return map;
-        }));
-        metrics.addCustomChart(new DrilldownPie("download_type", () -> {
-            Map<String, Map<String, Integer>> map = new HashMap<>();
-            Map<String, Integer> entry = new HashMap<>();
-            entry.put("download_type", 1);
-            map.put(Premium.getDownloadType().name(), entry);
-            return map;
-        }));
-        metrics.addCustomChart(new AdvancedPie("addon_tracker", () -> {
-            Map<String, Integer> valueMap = new HashMap<>();
+    private Map<String, Integer> getSpawnedPetCounts() {
+        Map<String, Integer> counts = new HashMap<>();
+        getSpawnUtil().getSpawnCount().forEach((type, count) -> counts.put(type.getName(), count));
+        return counts;
+    }
 
-            int custom = 0;
-            int registered = 0;
-            for (AddonLocalData localData : addonManager.getLocalDataMap().keySet()) {
-                if (addonManager.getRegisteredAddons().contains(localData.getName())) {
-                    registered++;
-                } else {
-                    custom++;
-                }
+    private Map<String, Integer> getActivePetCounts() {
+        Map<String, Integer> counts = new HashMap<>();
+        SimplePets.getUserManager().getAllUsers().forEach(user -> user.getPetEntities().forEach(entityPet -> counts.merge(entityPet.getPetType().getName(), 1, Integer::sum)));
+        return counts;
+    }
+
+    private Map<String, Map<String, Integer>> getLoadedAddons() {
+        Map<String, Map<String, Integer>> addons = new HashMap<>();
+        addonManager.getLoadedAddons().forEach(addon -> {
+            String namespace = addon.getNamespace().namespace();
+            if (addonManager.getRegisteredAddons().contains(namespace)) addons.put(namespace, Map.of("addon", 1));
+        });
+        return addons;
+    }
+
+    private Map<String, Integer> getAddonTypeCounts() {
+        int registered = 0;
+        int custom = 0;
+        for (AddonLocalData localData : addonManager.getLocalDataMap().keySet()) {
+            if (addonManager.getRegisteredAddons().contains(localData.getName())) {
+                registered++;
+            } else {
+                custom++;
             }
-
-            valueMap.put("Registered Addons", registered);
-            valueMap.put("Custom Addons", custom);
-            return valueMap;
-        }));
+        }
+        return Map.of("Registered Addons", registered, "Custom Addons", custom);
     }
 
     private void reloadSpawner() {
