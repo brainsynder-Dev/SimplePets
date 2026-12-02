@@ -396,7 +396,8 @@ public class PetConfiguration implements PetConfigManager {
         }
 
         private boolean canFlyDefault(PetType type) {
-            return (type == PetType.BAT)
+            return (type == PetType.ALLAY)
+                || (type == PetType.BAT)
                 || (type == PetType.BEE)
                 || (type == PetType.BLAZE)
                 || (type == PetType.PHANTOM)
