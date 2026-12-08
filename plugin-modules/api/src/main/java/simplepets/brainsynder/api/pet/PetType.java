@@ -347,7 +347,8 @@ public enum PetType {
     private final List<PetData> petData = Lists.newArrayList();
 
     PetType(ItemBuilder builder) {
-        this(null, builder);
+        this.entityClass = null;
+        this.builder = builder.withName(Colorize.translateBungeeHex("&#c8f792" + WordUtils.capitalize(name().toLowerCase().replace("_", " "))));
     }
 
     PetType(Class<? extends IEntityPet> entityClass, Material material) {
@@ -374,7 +375,7 @@ public enum PetType {
         LinkedList<PetData<?>> list = Lists.newLinkedList();
         list.addFirst(PetDataRegistry.SILENT);
         if (entityClass != IEntityWardenPet.class) list.addFirst(PetDataRegistry.BURNING);
-        if (entityClass != IEntityStriderPet.class) list.addFirst(PetDataRegistry.FROZEN);
+        if ((entityClass != IEntityStriderPet.class) && (!IEntityZombiePet.class.isAssignableFrom(entityClass))) list.addFirst(PetDataRegistry.FROZEN);
         list.addFirst(PetDataRegistry.VISIBLE);
         if ((!IEntityArmorStandPet.class.isInstance(entityClass)) && (!IEntityShulkerPet.class.isInstance(entityClass)))
             list.addFirst(PetDataRegistry.HALF_SCALE);
