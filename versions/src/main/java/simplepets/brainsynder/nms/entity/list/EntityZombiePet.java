@@ -19,12 +19,13 @@ import static simplepets.brainsynder.api.pet.PetDataRegistry.ARMS;
 import static simplepets.brainsynder.api.pet.PetDataRegistry.SHAKE;
 
 /**
- * NMS: {@link net.minecraft.world.entity.monster.Zombie}
+ * NMS: {@link net.minecraft.world.entity.monster.zombie.Zombie}
  */
 public class EntityZombiePet extends EntityPetOverride implements IEntityZombiePet {
     private static final EntityDataAccessor<Boolean> BABY = SynchedEntityData.defineId(EntityZombiePet.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> UNKNOWN = SynchedEntityData.defineId(EntityZombiePet.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DROWN_CONVERTING = SynchedEntityData.defineId(EntityZombiePet.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> FROSTBITE_CONVERTING = SynchedEntityData.defineId(EntityZombiePet.class, EntityDataSerializers.BOOLEAN);
 
     public EntityZombiePet(PetType type, PetUser user) {
         this(EntitySelector.ZOMBIE, type, user);
@@ -47,6 +48,7 @@ public class EntityZombiePet extends EntityPetOverride implements IEntityZombieP
         dataAccess.define(BABY, false);
         dataAccess.define(UNKNOWN, 0);
         dataAccess.define(DROWN_CONVERTING, false);
+        dataAccess.define(FROSTBITE_CONVERTING, false);
     }
 
     @Override
