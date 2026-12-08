@@ -119,6 +119,10 @@ public enum PetType {
     FROG(IEntityFrogPet.class, "23ce6f9998ed2da757d1e6372f04efa20e57dfc17c3a06478657bbdf51c2f2a2",
         PetDataRegistry.Frog.VARIANT, PetDataRegistry.Frog.CROAKING, PetDataRegistry.Frog.TONGUE),
 
+    @PetCustomization(ambient = "ENTITY_FROSTBITE_AMBIENT", weight = PetWeight.SLIGHTLY_HEAVY)
+    FROSTBITE(IEntityFrostbitePet.class, "1adafe4302217749a85c29755804daa62c081f2ec73b2923ffe9cd16a8781240",
+        PetDataRegistry.BABY, PetDataRegistry.ARMS, PetDataRegistry.SHAKE),
+
     @LargePet
     @PetCustomization(ambient = "ENTITY_GHAST_AMBIENT", weight = PetWeight.HEAVY)
     GHAST(IEntityGhastPet.class, "7a8b714d32d7f6cf8b37e221b758b9c599ff76667c7cd45bbc49c5ef19858646", PetDataRegistry.Ghast.SCREAM),
