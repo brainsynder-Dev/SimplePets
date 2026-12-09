@@ -5,6 +5,7 @@ import org.bsdevelopment.pluginutils.text.Colorize;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import simplepets.brainsynder.api.entity.IEntityPet;
 import simplepets.brainsynder.api.pet.CommandReason;
 import simplepets.brainsynder.api.pet.PetType;
@@ -104,6 +105,12 @@ public class PetUtility implements IPetUtilities {
                 .replace("{petType}", petType)
                 .replace("{petUUID}", petUuid)
                 .replace("{petName}", petName);
+    }
+
+    @Override
+    public String handlePlaceholderAPI(Player player, String text) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return text;
+        return simplepets.brainsynder.hooks.PlaceholderAPIHook.setPlaceholders(player, text);
     }
 
     @Override

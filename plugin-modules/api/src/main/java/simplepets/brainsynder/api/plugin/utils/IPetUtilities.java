@@ -15,6 +15,8 @@ public interface IPetUtilities {
 
     String handlePlaceholders(PetUser owner, IEntityPet entity, Location petLoc, String text);
 
+    String handlePlaceholderAPI(Player player, String text);
+
     String translatePetName(String name);
 
     default boolean isVanished(Player player) {

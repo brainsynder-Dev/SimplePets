@@ -1,5 +1,6 @@
 package simplepets.brainsynder.hooks;
 
+import me.clip.placeholderapi.PlaceholderAPI;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -13,6 +14,10 @@ import simplepets.brainsynder.utils.Utilities;
 import java.util.Optional;
 
 public class PlaceholderAPIHook extends PlaceholderExpansion {
+
+    public static String setPlaceholders(Player player, String text) {
+        return PlaceholderAPI.setPlaceholders(player, text);
+    }
 
     @Override
     public @NotNull String getIdentifier() {
