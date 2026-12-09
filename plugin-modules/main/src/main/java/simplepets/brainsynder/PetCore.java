@@ -103,7 +103,7 @@ public class PetCore extends JavaPlugin implements IPetsPlugin {
 
         debug = new Debug(this);
 
-        if (ServerVersion.getVersion().isEqualOrNewer(ServerVersion.v26_3)) {
+        if (ServerVersion.getVersion().isEqualOrNewer(ServerVersion.v26_4)) {
             SimplePets.getDebugLogger().debug(DebugBuilder.build()
                 .setLevel(DebugLevel.WARNING).setBroadcast(true)
                 .setMessages(
