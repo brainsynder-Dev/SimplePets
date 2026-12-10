@@ -36,6 +36,7 @@ import simplepets.brainsynder.nms.helper.VersionHelper;
 import java.util.*;
 import java.util.function.Function;
 
+import static simplepets.brainsynder.api.pet.PetDataRegistry.SILENT;
 import static simplepets.brainsynder.api.pet.PetDataRegistry.VISIBLE;
 
 public class EntityShulkerPet extends Shulker implements IEntityShulkerPet {
@@ -306,6 +307,7 @@ public class EntityShulkerPet extends Shulker implements IEntityShulkerPet {
         if (object.hasKey("glow-color")) setGlowColor(object.getEnum("glow-color", ChatColor.class, ChatColor.WHITE));
         if (object.hasKey("invisible")) setPetVisible(!object.getBoolean("invisible"));
         if (object.hasKey(VISIBLE.namespace())) setPetVisible(object.getBoolean(VISIBLE.namespace()));
+        if (object.hasKey(SILENT.namespace())) setSilent(object.getBoolean(SILENT.namespace()));
         if (object.hasKey("additional")) {
             StorageTagCompound additional = object.getCompoundTag("additional");
             additional.getKeySet().forEach(pluginKey -> this.additional.put(pluginKey, additional.getCompoundTag(pluginKey)));
@@ -336,12 +338,13 @@ public class EntityShulkerPet extends Shulker implements IEntityShulkerPet {
 
     @Override
     public boolean isPetSilent() {
-        return IEntityShulkerPet.super.isPetSilent();
+        return pet.isPetSilent();
     }
 
     @Override
     public void setPetSilent(boolean silent) {
-        IEntityShulkerPet.super.setPetSilent(silent);
+        pet.setPetSilent(silent);
+        setSilent(silent);
     }
 
     @Override

@@ -52,6 +52,7 @@ import java.lang.reflect.Method;
 import java.util.*;
 import java.util.function.Function;
 
+import static simplepets.brainsynder.api.pet.PetDataRegistry.SILENT;
 import static simplepets.brainsynder.api.pet.PetDataRegistry.VISIBLE;
 
 public class EntityArmorStandPet extends ArmorStand implements IEntityArmorStandPet {
@@ -142,6 +143,17 @@ public class EntityArmorStandPet extends ArmorStand implements IEntityArmorStand
     public void setPetVisible(boolean visible) {
         this.visible = visible;
         setInvisible(!visible);
+    }
+
+    @Override
+    public boolean isPetSilent() {
+        return pet.isPetSilent();
+    }
+
+    @Override
+    public void setPetSilent(boolean silent) {
+        pet.setPetSilent(silent);
+        setSilent(silent);
     }
 
     @Override
@@ -317,6 +329,7 @@ public class EntityArmorStandPet extends ArmorStand implements IEntityArmorStand
         if (object.hasKey("clone")) setOwner(object.getBoolean("clone"));
         if (object.hasKey("invisible")) setPetVisible(!object.getBoolean("invisible"));
         if (object.hasKey(VISIBLE.namespace())) setPetVisible(object.getBoolean(VISIBLE.namespace()));
+        if (object.hasKey(SILENT.namespace())) setSilent(object.getBoolean(SILENT.namespace()));
         if (object.hasKey("items")) {
             StorageTagCompound items = object.getCompoundTag("items");
             if (items.hasKey("head")) setHeadItem(parseString(items.getTag("head")));
