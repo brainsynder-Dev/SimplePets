@@ -222,7 +222,10 @@ public class EntityControllerPet extends EntityZombiePet implements IEntityContr
             Location loc;
             if (this.displayRider != null) {
                 if (getPetType() == PetType.SHULKER) {
-                    loc = this.getBukkitEntity().getLocation().clone().subtract(0, 0.735, 0);
+                    net.minecraft.world.entity.Entity rider = VersionHelper.getEntityHandle(this.displayRider);
+                    double riderOffset = displayEntity.getPassengerRidingPosition(rider).y - displayEntity.getY() - rider.getVehicleAttachmentPoint(displayEntity).y;
+
+                    loc = this.getBukkitEntity().getLocation().clone().subtract(0, riderOffset, 0);
                 } else {
                     loc = this.getBukkitEntity().getLocation().clone();
                 }
