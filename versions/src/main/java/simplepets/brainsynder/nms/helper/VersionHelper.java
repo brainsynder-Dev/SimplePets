@@ -25,6 +25,8 @@ import simplepets.brainsynder.nms.entity.EntityPet;
 import simplepets.brainsynder.nms.utils.InvalidInputException;
 import simplepets.brainsynder.utils.VersionFields;
 
+import java.util.Set;
+
 public class VersionHelper {
     public static final VersionTranslator VERSION_TRANSLATOR = HelperUtilities.getVersionedClass(
             "NMSVersionTranslator",
@@ -64,7 +66,7 @@ public class VersionHelper {
     }
 
     public static ClientboundTeleportEntityPacket getTeleportPacket (Entity entity) {
-        return new ClientboundTeleportEntityPacket(entity.getId(), PositionMoveRotation.of(entity), Relative.ALL, entity.onGround);
+        return new ClientboundTeleportEntityPacket(entity.getId(), PositionMoveRotation.of(entity), Set.of(), entity.onGround);
     }
 
     public static void moveTo (Entity entityPet, double x, double y, double z, float yaw, float pitch) {
