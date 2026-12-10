@@ -7,6 +7,7 @@ import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.util.RayTraceResult;
@@ -14,6 +15,7 @@ import org.bukkit.util.Transformation;
 import org.joml.AxisAngle4f;
 import org.joml.Vector3f;
 import simplepets.brainsynder.api.entity.misc.IAgeablePet;
+import simplepets.brainsynder.api.entity.misc.IEntityControllerPet;
 import simplepets.brainsynder.api.plugin.SimplePets;
 import simplepets.brainsynder.api.plugin.config.ConfigOption;
 import simplepets.brainsynder.api.plugin.utils.IPetUtilities;
@@ -33,7 +35,7 @@ public class PetDisplayName {
     }
 
     public void tick() {
-        Entity pet = entityPet.getEntity();
+        Entity pet = getEntity();
         if (!isPetValid(pet)) {
             remove();
             return;
@@ -47,7 +49,7 @@ public class PetDisplayName {
         }
 
         String layout = String.join("\n", ConfigOption.NAME_DISPLAY_LAYOUT.get());
-        Location location = pet.getLocation().add(0, getPetHeight() + 0.25 + ConfigOption.NAME_DISPLAY_HEIGHT_OFFSET.get(), 0);
+        Location location = pet.getLocation().add(0, getPetHeight(pet) + 0.25 + ConfigOption.NAME_DISPLAY_HEIGHT_OFFSET.get(), 0);
 
         if ((textDisplay == null) || !textDisplay.isValid()) textDisplay = spawnTextDisplay(location, layout);
 
@@ -112,7 +114,7 @@ public class PetDisplayName {
 
     private boolean canSeeDisplayName(Player player, Entity pet) {
         double viewDistance = 64 * ConfigOption.NAME_DISPLAY_VIEW_RANGE.get();
-        if (entityPet.isInvisible() || !pet.getPassengers().isEmpty()) return false;
+        if (((pet instanceof LivingEntity livingEntity) && livingEntity.isInvisible()) || !pet.getPassengers().isEmpty()) return false;
         if (player.getLocation().distanceSquared(pet.getLocation()) > (viewDistance * viewDistance)) return false;
         if (entityPet.isNameVisible()) return true;
 
@@ -131,7 +133,15 @@ public class PetDisplayName {
         player.hideEntity(SimplePets.getPlugin(), textDisplay);
     }
 
-    private double getPetHeight() {
+    private Entity getEntity() {
+        if (entityPet instanceof IEntityControllerPet controllerPet) return controllerPet.getVisibleEntity().getEntity();
+
+        return entityPet.getEntity();
+    }
+
+    private double getPetHeight(Entity pet) {
+        if (entityPet instanceof IEntityControllerPet) return pet.getHeight();
+
         double height = entityPet.getType().getDimensions().height() * entityPet.getPetScale();
         if ((entityPet instanceof IAgeablePet ageablePet) && ageablePet.isBabySafe()) height *= 0.5;
 

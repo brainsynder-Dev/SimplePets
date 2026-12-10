@@ -224,13 +224,6 @@ public class EntityArmorStandPet extends ArmorStand implements IEntityArmorStand
         } else {
             if (isGlowing) glowHandler(getPetUser().getPlayer(), false);
         }
-
-        // Updates The Pets Name
-        String name = pet.getEntity().getCustomName();
-        if (name == null) return;
-        if (name.isEmpty()) return;
-        if (name.equals(getEntity().getCustomName())) return;
-        getEntity().setCustomName(name);
     }
 
     private void glowHandler(Player player, boolean glow) {
