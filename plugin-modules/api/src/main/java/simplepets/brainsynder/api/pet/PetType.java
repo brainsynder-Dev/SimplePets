@@ -375,7 +375,7 @@ public enum PetType {
         LinkedList<PetData<?>> list = Lists.newLinkedList();
         list.addFirst(PetDataRegistry.SILENT);
         if ((entityClass != IEntityWardenPet.class) && (entityClass != IEntityShulkerPet.class)) list.addFirst(PetDataRegistry.BURNING);
-        if ((entityClass != IEntityStriderPet.class) && (!IEntityZombiePet.class.isAssignableFrom(entityClass))) list.addFirst(PetDataRegistry.FROZEN);
+        if ((entityClass != IEntityStriderPet.class) && (entityClass != IEntityArmorStandPet.class) && (!IEntityZombiePet.class.isAssignableFrom(entityClass))) list.addFirst(PetDataRegistry.FROZEN);
         list.addFirst(PetDataRegistry.VISIBLE);
         if ((!IEntityArmorStandPet.class.isInstance(entityClass)) && (!IEntityShulkerPet.class.isInstance(entityClass)))
             list.addFirst(PetDataRegistry.HALF_SCALE);
