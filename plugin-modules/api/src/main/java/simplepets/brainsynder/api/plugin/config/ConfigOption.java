@@ -576,6 +576,105 @@ public interface ConfigOption {
 
                     Default: {default}""");
 
+
+    ConfigEntry<Boolean> NAME_DISPLAY_ENABLED = REGISTRY.register("pet-display-name.enabled", true,
+            """
+                    Should pet names be shown with a Text Display instead of the mobs normal name tag?
+
+                    Default: {default}""");
+    ConfigEntry<List<String>> NAME_DISPLAY_LAYOUT = REGISTRY.register("pet-display-name.layout", Lists.newArrayList("{petName}"),
+            """
+                    The lines shown above the pet, top to bottom
+                    Supports color codes and PlaceholderAPI placeholders
+                    Placeholders:
+                    - {petName} (The pets current name)
+                    - {ownerName} (The pet owners name)
+                    - {petType} (The type of pet)
+                    - {petUUID} (The pets UUID)
+                    - {petX} / {petY} / {petZ} (The pets coordinates)
+                    - {petBlockX} / {petBlockY} / {petBlockZ} (The pets block coordinates, no decimals)
+                    - {ownerX} / {ownerY} / {ownerZ} (The pet owners coordinates)
+                    - {ownerBlockX} / {ownerBlockY} / {ownerBlockZ} (The pet owners block coordinates, no decimals)
+
+                    Default: {default}""");
+    ConfigEntry<Double> NAME_DISPLAY_HEIGHT_OFFSET = REGISTRY.register("pet-display-name.height-offset", 0.2,
+            """
+                    How far above (or below when negative) the normal name height the text should be
+
+                    Default: {default}""");
+    ConfigEntry<Integer> NAME_DISPLAY_LINE_WIDTH = REGISTRY.register("pet-display-name.line-width", 300,
+            """
+                    The max width of a line (in pixels) before the text wraps to the next line
+
+                    Default: {default}""");
+    ConfigEntry<String> NAME_DISPLAY_BACKGROUND_COLOR = REGISTRY.register("pet-display-name.background.color", "#000000",
+            """
+                    The background color behind the text (hex format: #RRGGBB)
+
+                    Default: {default}""");
+    ConfigEntry<Integer> NAME_DISPLAY_BACKGROUND_OPACITY = REGISTRY.register("pet-display-name.background.opacity", 0,
+            """
+                    How see through the background is (0 = invisible, 255 = solid)
+
+                    Default: {default}""");
+    ConfigEntry<Boolean> NAME_DISPLAY_DEFAULT_BACKGROUND = REGISTRY.register("pet-display-name.background.use-default", false,
+            """
+                    Should the default Minecraft name tag background be used? (Ignores the color and opacity above)
+
+                    Default: {default}""");
+    ConfigEntry<Integer> NAME_DISPLAY_TEXT_OPACITY = REGISTRY.register("pet-display-name.text-opacity", 255,
+            """
+                    How see through the text is (0 = invisible, 255 = solid)
+
+                    Default: {default}""");
+    ConfigEntry<Boolean> NAME_DISPLAY_SHADOW = REGISTRY.register("pet-display-name.text-shadow", true,
+            """
+                    Should the text have a shadow?
+
+                    Default: {default}""");
+    ConfigEntry<Boolean> NAME_DISPLAY_SEE_THROUGH = REGISTRY.register("pet-display-name.see-through-blocks", false,
+            """
+                    Should the text be seen through blocks?
+
+                    Default: {default}""");
+    ConfigEntry<String> NAME_DISPLAY_ALIGNMENT = REGISTRY.register("pet-display-name.alignment", "CENTER",
+            """
+                    How multiple lines are lined up
+                    Types:
+                    - LEFT
+                    - CENTER
+                    - RIGHT
+
+                    Default: {default}""");
+    ConfigEntry<String> NAME_DISPLAY_BILLBOARD = REGISTRY.register("pet-display-name.billboard", "CENTER",
+            """
+                    How the text turns to face the player
+                    Types:
+                    - CENTER (Always faces the player, like a normal name tag)
+                    - VERTICAL (Only turns left and right)
+                    - HORIZONTAL (Only tilts up and down)
+                    - FIXED (Never turns, follows the pets direction)
+
+                    Default: {default}""");
+    ConfigEntry<Double> NAME_DISPLAY_SCALE = REGISTRY.register("pet-display-name.scale", 0.5,
+            """
+                    How big the text is (1.0 = normal size)
+
+                    Default: {default}""");
+    ConfigEntry<Double> NAME_DISPLAY_VIEW_RANGE = REGISTRY.register("pet-display-name.view-range", 1.0,
+            """
+                    How far away the text can be seen (1.0 = about 64 blocks)
+
+                    Default: {default}""");
+    ConfigEntry<Integer> NAME_DISPLAY_BRIGHTNESS = REGISTRY.register("pet-display-name.brightness", 15,
+            """
+                    A fixed light level for the text (0 - 15)
+                    Set to -1 to use the light level where the pet is
+                    
+                    Note: 15 makes it easy to read and visible at night or in dark spaces
+
+                    Default: {default}""");
+
     ConfigEntry<Boolean> PET_COOLDOWN_ENABLED = REGISTRY.register("pet-cooldown.enabled", false,
             """
                     When enabled, players must wait a set duration before spawning another pet.

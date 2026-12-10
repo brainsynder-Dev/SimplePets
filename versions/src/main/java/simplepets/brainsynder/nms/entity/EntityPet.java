@@ -56,6 +56,7 @@ public abstract class EntityPet extends EntityBase implements IEntityPet {
     private String petName = null;
     private String rawPetName = null;
     private final EntityType<? extends Mob> rawEntityType;
+    private final PetDisplayName petDisplayName = new PetDisplayName(this);
 
 
     private final double jumpHeight = 0.5D;
@@ -89,6 +90,7 @@ public abstract class EntityPet extends EntityBase implements IEntityPet {
     private boolean autoRemoveToggle = true;
     private boolean displayNameVisibility = true;
     private boolean hideNameShifting = true;
+    private boolean nameVisible = true;
     private int autoRemoveTick = 10000;
     private final int hoverRemoveTick = 6000;
 
@@ -292,8 +294,12 @@ public abstract class EntityPet extends EntityBase implements IEntityPet {
         petName = Colorize.translateBungeeHex(event.getPrefix())
                 + SimplePets.getPetUtilities().translatePetName(event.getName())
                 + Colorize.translateBungeeHex(event.getSuffix());
-        this.getBukkitEntity().setCustomNameVisible(ConfigOption.PET_TOGGLES_SHOW_NAMES.get());
-        this.getBukkitEntity().setCustomName(petName);
+        setNameVisible(ConfigOption.PET_TOGGLES_SHOW_NAMES.get());
+        this.getBukkitEntity().setCustomName(PetDisplayName.isEnabled() ? null : petName);
+    }
+
+    public boolean isNameVisible() {
+        return nameVisible;
     }
 
     @Override
@@ -434,6 +440,12 @@ public abstract class EntityPet extends EntityBase implements IEntityPet {
     }
 
     @Override
+    public void onRemoval(RemovalReason reason) {
+        petDisplayName.remove();
+        super.onRemoval(reason);
+    }
+
+    @Override
     public boolean attachOwner() {
         ejectPassengers();
         var owner = getPetUser().getPlayer();
@@ -561,7 +573,8 @@ public abstract class EntityPet extends EntityBase implements IEntityPet {
             Player player = getPetUser().getPlayer();
             boolean shifting = player.isSneaking();
             if ((displayNameVisibility && hideNameShifting) && (getPetType() != PetType.SHULKER))
-                getEntity().setCustomNameVisible((!shifting));
+                setNameVisible(!shifting);
+            petDisplayName.tick();
 
             // Checks if the pet can actually be toggled to match their owners
             // player visibility status
@@ -679,6 +692,11 @@ public abstract class EntityPet extends EntityBase implements IEntityPet {
     public boolean isOnGround() {
         Block block = this.getBukkitEntity().getLocation().subtract(0, 0.5, 0).getBlock();
         return block.getType().isSolid() || block.isLiquid();
+    }
+
+    private void setNameVisible(boolean visible) {
+        nameVisible = visible;
+        getEntity().setCustomNameVisible(visible && !PetDisplayName.isEnabled());
     }
 
     private Optional<String> storedPetName() {
