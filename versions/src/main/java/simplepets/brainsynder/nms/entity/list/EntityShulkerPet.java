@@ -387,6 +387,11 @@ public class EntityShulkerPet extends Shulker implements IEntityShulkerPet {
     public void load(ValueInput input) {
     }
 
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        return false;
+    }
+
     protected boolean damageEntity0(DamageSource damagesource, float f) {
         return false;
     }
