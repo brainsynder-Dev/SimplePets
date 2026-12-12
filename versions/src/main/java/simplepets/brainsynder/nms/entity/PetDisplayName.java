@@ -14,12 +14,14 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Transformation;
 import org.joml.AxisAngle4f;
 import org.joml.Vector3f;
+import simplepets.brainsynder.api.entity.hostile.IEntityPhantomPet;
 import simplepets.brainsynder.api.entity.misc.IAgeablePet;
 import simplepets.brainsynder.api.entity.misc.IEntityControllerPet;
 import simplepets.brainsynder.api.plugin.SimplePets;
 import simplepets.brainsynder.api.plugin.config.ConfigOption;
 import simplepets.brainsynder.api.plugin.utils.IPetUtilities;
 import simplepets.brainsynder.api.user.PetUser;
+import simplepets.brainsynder.nms.entity.branch.EntityCubeAbstractPet;
 
 public class PetDisplayName {
     private final EntityPet entityPet;
@@ -143,6 +145,8 @@ public class PetDisplayName {
         if (entityPet instanceof IEntityControllerPet) return pet.getHeight();
 
         double height = entityPet.getType().getDimensions().height() * entityPet.getPetScale();
+        if (entityPet instanceof EntityCubeAbstractPet cubePet) height *= cubePet.getSize();
+        if (entityPet instanceof IEntityPhantomPet phantomPet) height *= 1 + (0.15 * phantomPet.getSize());
         if ((entityPet instanceof IAgeablePet ageablePet) && ageablePet.isBabySafe()) height *= 0.5;
 
         return height;
