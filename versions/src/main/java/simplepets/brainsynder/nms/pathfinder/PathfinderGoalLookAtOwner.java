@@ -67,7 +67,7 @@ public class PathfinderGoalLookAtOwner extends Goal {
         if (!user.isPetHat(entityPet.getPetType()))
             location.setY(VersionHelper.<ServerPlayer>getEntityHandle(player).getEyeY());
 
-        this.entityPet.getLookControl().setLookAt(location.getX(), location.getY(), location.getZ());
+        VersionHelper.VERSION_TRANSLATOR.setLookAt(this.entityPet, location.getX(), location.getY(), location.getZ());
         --this.lookTime;
     }
 }

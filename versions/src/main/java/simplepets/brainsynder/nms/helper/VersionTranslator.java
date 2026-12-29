@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import org.bukkit.NamespacedKey;
 import simplepets.brainsynder.utils.VersionFields;
 
@@ -24,6 +25,10 @@ public interface VersionTranslator {
 
     default void setInvulnerable (Entity entity, boolean invulnerable) {
         entity.setPermanentlyInvulnerable(invulnerable);
+    }
+
+    default void setLookAt (Mob mob, double x, double y, double z) {
+        mob.getLookControl().setLookAt(x, y, z);
     }
 
     default Packet<ClientGamePacketListener> getAddEntityPacket(LivingEntity livingEntity, ServerEntity serverEntity, EntityType<?> originalEntityType, BlockPos pos) {
