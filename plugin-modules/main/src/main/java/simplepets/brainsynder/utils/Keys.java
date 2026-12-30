@@ -7,7 +7,7 @@ public class Keys {
     public final static NamespacedKey GUI_ITEM; // Will be added to any items that is in the GUI
     public final static NamespacedKey PET_TYPE_ITEM; // Will be added to items that are for a PetType
 
-    public final static NamespacedKey BOOK_KEY;
+    public final static NamespacedKey NAME_DISPLAY;
 
     public final static NamespacedKey MODULE_NAME;
     public final static NamespacedKey ADDON_NAME;
@@ -18,7 +18,7 @@ public class Keys {
         GUI_ITEM = new NamespacedKey(PetCore.getInstance(), "gui_item");
         PET_TYPE_ITEM = new NamespacedKey(PetCore.getInstance(), "pet_item");
 
-        BOOK_KEY = new NamespacedKey(PetCore.getInstance(), "book_key");
+        NAME_DISPLAY = new NamespacedKey(PetCore.getInstance(), "name_display");
 
         MODULE_NAME = new NamespacedKey(PetCore.getInstance(), "module_name");
         ADDON_NAME = new NamespacedKey(PetCore.getInstance(), "addon_name");

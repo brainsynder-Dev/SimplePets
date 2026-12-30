@@ -10,6 +10,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Transformation;
 import org.joml.AxisAngle4f;
@@ -22,6 +23,7 @@ import simplepets.brainsynder.api.plugin.config.ConfigOption;
 import simplepets.brainsynder.api.plugin.utils.IPetUtilities;
 import simplepets.brainsynder.api.user.PetUser;
 import simplepets.brainsynder.nms.entity.branch.EntityCubeAbstractPet;
+import simplepets.brainsynder.utils.Keys;
 
 public class PetDisplayName {
     private final EntityPet entityPet;
@@ -89,6 +91,7 @@ public class PetDisplayName {
 
     private TextDisplay spawnTextDisplay(Location location, String layout) {
         return location.getWorld().spawn(location, TextDisplay.class, spawnedDisplay -> {
+            spawnedDisplay.getPersistentDataContainer().set(Keys.NAME_DISPLAY, PersistentDataType.INTEGER, 1);
             spawnedDisplay.setPersistent(false);
             spawnedDisplay.setVisibleByDefault(false);
             spawnedDisplay.setTeleportDuration(1);
